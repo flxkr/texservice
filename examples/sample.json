@@ -1,0 +1,57 @@
+{
+  "template": "altacv",
+  "engine": "xelatex",
+  "data": {
+    "personal": {
+      "first_name": "Felix",
+      "last_name": "Krieger",
+      "tagline": "Researcher & engineer",
+      "contacts": [
+        {"icon": "envelope", "text": "ffa.krieger@gmail.com", "href": "mailto:ffa.krieger@gmail.com"},
+        {"icon": "globe", "text": "example.com", "href": "https://example.com"}
+      ]
+    },
+    "summary": "Short summary paragraph about the candidate; supports special chars like 100% & co.",
+    "experience": [
+      {
+        "start": "2023",
+        "end": "present",
+        "title": "Research Engineer",
+        "organization": "Some Lab",
+        "location": "Berlin",
+        "description": "Working on X.",
+        "bullets": ["Built Y", "Shipped Z"]
+      }
+    ],
+    "education": [
+      {
+        "start": "2019",
+        "end": "2023",
+        "title": "PhD, Computer Science",
+        "organization": "Some University",
+        "location": "Berlin"
+      }
+    ],
+    "skills": [
+      {"name": "Python", "level": 5},
+      {"name": "Go", "level": 3}
+    ],
+    "tags": [
+      {"name": "FastAPI"},
+      {"name": "LaTeX"},
+      {"name": "Docker"}
+    ],
+    "languages": [
+      {"name": "English", "level": 5},
+      {"name": "German", "level": 5}
+    ],
+    "publications": [
+      {
+        "authors": "Krieger F., Doe J.",
+        "title": "A study of something interesting",
+        "venue": "Proc. of Somewhere",
+        "year": 2024
+      }
+    ]
+  }
+}

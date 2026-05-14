@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper,sans]{moderncv}
+\moderncvstyle{classic}
+\moderncvcolor{blue}
+\usepackage[utf8]{inputenc}
+\usepackage[scale=0.8]{geometry}
+
+\name{<< d.personal.first_name|tex >>}{<< d.personal.last_name|tex >>}
+<% if d.personal.tagline %>
+\title{<< d.personal.tagline|tex >>}
+<% endif %>
+<% if d.personal.photo %>
+\photo[64pt][0.4pt]{<< d.personal.photo|tex >>}
+<% endif %>
+<% for c in d.personal.contacts %>
+<% if c.href and 'mail' in (c.icon or '')|lower %>
+\email{<< c.text|tex >>}
+<% elif c.href %>
+\homepage{<< c.href|tex >>}
+<% else %>
+\extrainfo{<< c.text|tex >>}
+<% endif %>
+<% endfor %>
+
+\begin{document}
+\makecvtitle
+
+<% if d.summary %>
+\section{Summary}
+\cvitem{}{<< d.summary|tex >>}
+<% endif %>
+
+<% if d.education %>
+\section{Education}
+<% for e in d.education %>
+\cventry{<< (e.start or '')|tex >><% if e.end %>--<< e.end|tex >><% endif %>}{<< e.title|tex >>}{<< (e.organization or '')|tex >>}{<< (e.location or '')|tex >>}{}{<< (e.description or '')|tex >>}
+<% endfor %>
+<% endif %>
+
+<% if d.experience %>
+\section{Experience}
+<% for e in d.experience %>
+\cventry{<< (e.start or '')|tex >><% if e.end %>--<< e.end|tex >><% endif %>}{<< e.title|tex >>}{<< (e.organization or '')|tex >>}{<< (e.location or '')|tex >>}{}{%
+<< (e.description or '')|tex >>
+<% if e.bullets %>
+\begin{itemize}
+<% for b in e.bullets %>\item << b|tex >>
+<% endfor %>
+\end{itemize}
+<% endif %>
+}
+<% endfor %>
+<% endif %>
+
+<% if d.projects %>
+\section{Projects}
+<% for p in d.projects %>
+\cventry{<< (p.start or '')|tex >><% if p.end %>--<< p.end|tex >><% endif %>}{<< p.title|tex >>}{<< (p.organization or '')|tex >>}{<< (p.location or '')|tex >>}{}{<< (p.description or '')|tex >>}
+<% endfor %>
+<% endif %>
+
+<% if d.skills %>
+\section{Skills}
+<% for s in d.skills %>
+\cvitem{<< s.name|tex >>}{<% if s.level %>Level << s.level >>/5<% endif %>}
+<% endfor %>
+<% endif %>
+
+<% if d.tags %>
+\cvitem{Tools}{<% for t in d.tags %><< t.name|tex >><% if not loop.last %>, <% endif %><% endfor %>}
+<% endif %>
+
+<% if d.languages %>
+\section{Languages}
+<% for l in d.languages %>
+\cvitemwithcomment{<< l.name|tex >>}{<% if l.level %><< l.level >>/5<% endif %>}{}
+<% endfor %>
+<% endif %>
+
+<% if d.publications %>
+\section{Publications}
+<% for pub in d.publications %>
+\cvitem{<% if pub.year %><< pub.year >><% endif %>}{<< pub.authors|tex >>, \emph{<< pub.title|tex >>}<% if pub.venue %>, << pub.venue|tex >><% endif %>.}
+<% endfor %>
+<% endif %>
+
+\end{document}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+.gitignore
+.idea/
+.vscode/
+.DS_Store
+examples/
+README.md
+Dockerfile
+.dockerignore

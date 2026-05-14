@@ -1,0 +1,113 @@
+\documentclass[10pt,a4paper,ragged2e,withhyper]{altacv}
+
+\geometry{left=1.25cm,right=1.25cm,top=1.5cm,bottom=1.5cm,columnsep=1.2cm}
+
+\usepackage{paracol}
+
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{666666}
+\definecolor{DarkPastelRed}{HTML}{450808}
+\definecolor{PastelRed}{HTML}{8F0D0D}
+\definecolor{GoldenEarth}{HTML}{E7D192}
+\colorlet{name}{black}
+\colorlet{tagline}{PastelRed}
+\colorlet{heading}{DarkPastelRed}
+\colorlet{headingrule}{GoldenEarth}
+\colorlet{subheading}{PastelRed}
+\colorlet{accent}{PastelRed}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+\begin{document}
+\name{<< d.personal.first_name|tex >> << d.personal.last_name|tex >>}
+<% if d.personal.tagline %>
+\tagline{<< d.personal.tagline|tex >>}
+<% endif %>
+<% if d.personal.photo %>
+\photoR{2.8cm}{<< d.personal.photo|tex >>}
+<% endif %>
+
+\personalinfo{%
+<% for c in d.personal.contacts %>
+  <% if c.href %>\printinfo{\faGlobe}{<< c.text|tex >>}[<< c.href >>]<% else %>\printinfo{\faInfoCircle}{<< c.text|tex >>}<% endif %>
+<% endfor %>
+}
+
+\makecvheader
+
+\columnratio{0.6}
+\begin{paracol}{2}
+
+<% if d.summary %>
+\par\cvsection{Summary}
+<< d.summary|tex >>
+<% endif %>
+
+<% if d.experience %>
+\par\cvsection{Experience}
+<% for e in d.experience %>
+\cvevent{<< e.title|tex >>}{<< (e.organization or '')|tex >>}{<< (e.start or '')|tex >><% if e.end %> -- << e.end|tex >><% endif %>}{<< (e.location or '')|tex >>}
+<% if e.description %>
+<< e.description|tex >>
+<% endif %>
+<% if e.bullets %>
+\begin{itemize}
+<% for b in e.bullets %>
+\item << b|tex >>
+<% endfor %>
+\end{itemize}
+<% endif %>
+\divider
+<% endfor %>
+<% endif %>
+
+<% if d.projects %>
+\par\cvsection{Projects}
+<% for p in d.projects %>
+\cvevent{<< p.title|tex >>}{<< (p.organization or '')|tex >>}{<< (p.start or '')|tex >><% if p.end %> -- << p.end|tex >><% endif %>}{<< (p.location or '')|tex >>}
+<% if p.description %><< p.description|tex >><% endif %>
+\divider
+<% endfor %>
+<% endif %>
+
+<% if d.publications %>
+\par\cvsection{Publications}
+<% for pub in d.publications %>
+\textbf{<< pub.title|tex >>}\\
+<< pub.authors|tex >><% if pub.venue %>, \emph{<< pub.venue|tex >>}<% endif %><% if pub.year %> (<< pub.year >>)<% endif %>.\\[0.3em]
+<% endfor %>
+<% endif %>
+
+\switchcolumn
+
+<% if d.education %>
+\par\cvsection{Education}
+<% for e in d.education %>
+\cvevent{<< e.title|tex >>}{<< (e.organization or '')|tex >>}{<< (e.start or '')|tex >><% if e.end %> -- << e.end|tex >><% endif %>}{<< (e.location or '')|tex >>}
+<% if e.description %><< e.description|tex >><% endif %>
+\divider
+<% endfor %>
+<% endif %>
+
+<% if d.skills %>
+\par\cvsection{Skills}
+<% for s in d.skills %>
+<% if s.level %>\cvskill{<< s.name|tex >>}{<< s.level >>}<% else %>\textbf{<< s.name|tex >>}\\<% endif %>
+<% endfor %>
+<% endif %>
+
+<% if d.tags %>
+\par\cvsection{Tools}
+<% for t in d.tags %>\cvtag{<< t.name|tex >>}<% endfor %>
+<% endif %>
+
+<% if d.languages %>
+\par\cvsection{Languages}
+<% for l in d.languages %>
+\textbf{<< l.name|tex >>}<% if l.level %> \hfill << l.level >>/5<% endif %>\\
+<% endfor %>
+<% endif %>
+
+\end{paracol}
+
+\end{document}
