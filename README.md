@@ -37,6 +37,13 @@ docker build -t texservice .
 docker run --rm -p 8000:8000 texservice
 ```
 
+Or with Compose (adds healthcheck, read-only rootfs, dropped caps, mem/cpu limits):
+```bash
+docker compose up --build -d
+docker compose logs -f texservice   # tail logs
+docker compose down                  # stop
+```
+
 ## Call
 
 ```bash
